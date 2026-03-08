@@ -1,0 +1,204 @@
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+  /* Primary color */
+}
+
+/* Glass Card styles */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Base animations that were in framer-motion */
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-up {
+  opacity: 0;
+  transition: all 0.8s ease-out;
+}
+
+.reveal-up {
+  transform: translateY(50px);
+}
+
+.reveal-left {
+  transform: translateX(-50px);
+}
+
+.reveal-right {
+  transform: translateX(50px);
+}
+
+.reveal.active,
+.reveal-left.active,
+.reveal-right.active,
+.reveal-up.active {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Custom Utilities */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #6366f1, #a855f7, #818cf8);
+}
+
+/* Animated grain background */
+.grain-bg {
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity: 0.05;
+}
+
+/* Loading Spinner */
+.loader-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hero Blobs */
+@keyframes blob1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(100px, -50px) scale(1.2);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.animate-blob1 {
+  animation: blob1 15s ease-in-out infinite;
+}
+
+@keyframes blob2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-80px, 100px) scale(1.1);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.animate-blob2 {
+  animation: blob2 20s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+@keyframes pulse-opacity {
+  0% {
+    opacity: 0.1;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0.1;
+    transform: scale(0.8);
+  }
+}
+
+.animate-pulse-opacity {
+  animation: pulse-opacity 10s ease-in-out infinite;
+}
+
+/* Progress Bar */
+#progress-bar {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+}
+
+/* Ensure mobile menu toggles properly */
+#mobile-menu {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-20px);
+}
+
+#mobile-menu.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Custom Cursor */
+#custom-cursor {
+  mix-blend-mode: difference;
+  transition: unset;
+  pointer-events: none;
+}
+
+.cursor-hover #custom-cursor {
+  transform: scale(3);
+  background-color: rgba(99, 102, 241, 0.5);
+  border-width: 0px;
+}
+
+/* Mobile Media Query */
+@media (max-width: 768px) {
+
+  /* You can add custom mobile-specific styles here */
+  .glass-card {
+    padding: 1.5rem;
+    /* Slightly less padding on mobile */
+  }
+
+  .reveal-up {
+    transform: translateY(30px);
+    /* Smaller animation distance on mobile */
+  }
+
+  .text-gradient {
+    background-size: 200% auto;
+  }
+}

@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AsinaPerumal | MERN Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        (function () {
+            emailjs.init({ publicKey: '3D-vvYR4YWdNVqb42' });
+        })();
+    </script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'], mono: ['Space Mono', 'monospace'], },
+                    colors: { primary: '#2563eb', secondary: '#06b6d4', dark: '#0a0a0a' }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body
+    class="bg-slate-50 dark:bg-dark text-slate-900 dark:text-slate-200 font-sans selection:bg-primary/30 selection:text-white antialiased overflow-x-hidden">
+
+    <div id="progress-bar" class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-secondary z-[100]">
+    </div>
+    <div id="custom-cursor"
+        class="fixed top-0 left-0 w-4 h-4 bg-primary/40 border border-primary rounded-full hidden md:block z-[100]">
+    </div>
+
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-700 ease-in-out pt-12">
+        <div id="nav-container"
+            class="container mx-auto px-6 flex justify-between items-center transition-transform duration-500 scale-100">
+            <div class="flex-1 hidden md:flex">
+                <button
+                    class="theme-toggle rounded-full border border-white/10 backdrop-blur-md text-white transition-all duration-500 shadow-xl p-4 bg-dark/40 hover:scale-105"
+                    title="Toggle Theme">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+            </div>
+
+            <div class="flex-none">
+                <div
+                    class="backdrop-blur-xl border border-white/10 rounded-full flex items-center shadow-2xl transition-all duration-500 p-2 bg-dark/50">
+                    <div class="hidden lg:flex items-center gap-1">
+                        <a href="#home"
+                            class="nav-link rounded-full transition-all duration-500 font-semibold whitespace-nowrap px-6 py-3 text-base bg-white/10 text-white shadow-inner">Home</a>
+                        <a href="#about"
+                            class="nav-link rounded-full transition-all duration-500 font-semibold whitespace-nowrap px-6 py-3 text-base text-slate-400 hover:text-white">About</a>
+                        <a href="#projects"
+                            class="nav-link rounded-full transition-all duration-500 font-semibold whitespace-nowrap px-6 py-3 text-base text-slate-400 hover:text-white">Projects</a>
+                        <a href="#internship"
+                            class="nav-link rounded-full transition-all duration-500 font-semibold whitespace-nowrap px-6 py-3 text-base text-slate-400 hover:text-white">Internship</a>
+                        <a href="#skills"
+                            class="nav-link rounded-full transition-all duration-500 font-semibold whitespace-nowrap px-6 py-3 text-base text-slate-400 hover:text-white">Skills</a>
+                        <a href="#education"
+                            class="nav-link rounded-full transition-all duration-500 font-semibold whitespace-nowrap px-6 py-3 text-base text-slate-400 hover:text-white">Education</a>
+                        <a href="#certifications"
+                            class="nav-link rounded-full transition-all duration-500 font-semibold whitespace-nowrap px-6 py-3 text-base text-slate-400 hover:text-white">Certifications</a>
+                    </div>
+                    <button id="mobile-menu-btn" class="lg:hidden p-3 text-white">
+                        <i data-lucide="menu" id="menu-icon"></i>
+                        <i data-lucide="x" id="close-icon" style="display: none;"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex-1 flex justify-end">
+                <a href="#contact"
+                    class="hidden md:flex items-center gap-3 rounded-full bg-primary border border-white/10 backdrop-blur-md text-white hover:bg-primary/90 transition-all duration-500 font-bold shadow-xl px-8 py-4 hover:scale-105 group">
+                    <i data-lucide="calendar" class="group-hover:rotate-12 transition-transform"></i>
+                    <span>Let's Connect</span>
+                </a>
+                <button
+                    class="theme-toggle md:hidden p-3 ml-4 rounded-full bg-dark/40 border border-white/10 text-white shadow-lg">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden mt-6 mx-6 absolute left-0 right-0">
+            <div
+                class="bg-dark/95 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-6 flex flex-col gap-3 shadow-2xl">
+                <a href="#home"
+                    class="mobile-nav-link w-full py-4 px-8 rounded-2xl text-left text-lg font-medium transition-all text-slate-300 hover:text-white hover:bg-white/10">Home</a>
+                <a href="#about"
+                    class="mobile-nav-link w-full py-4 px-8 rounded-2xl text-left text-lg font-medium transition-all text-slate-300 hover:text-white hover:bg-white/10">About</a>
+                <a href="#projects"
+                    class="mobile-nav-link w-full py-4 px-8 rounded-2xl text-left text-lg font-medium transition-all text-slate-300 hover:text-white hover:bg-white/10">Projects</a>
+                <a href="#internship"
+                    class="mobile-nav-link w-full py-4 px-8 rounded-2xl text-left text-lg font-medium transition-all text-slate-300 hover:text-white hover:bg-white/10">Internship</a>
+                <a href="#skills"
+                    class="mobile-nav-link w-full py-4 px-8 rounded-2xl text-left text-lg font-medium transition-all text-slate-300 hover:text-white hover:bg-white/10">Skills</a>
+                <a href="#education"
+                    class="mobile-nav-link w-full py-4 px-8 rounded-2xl text-left text-lg font-medium transition-all text-slate-300 hover:text-white hover:bg-white/10">Education</a>
+                <a href="#certifications"
+                    class="mobile-nav-link w-full py-4 px-8 rounded-2xl text-left text-lg font-medium transition-all text-slate-300 hover:text-white hover:bg-white/10">Certifications</a>
+                <hr class="border-white/10 my-3" />
+                <a href="#contact"
+                    class="w-full py-4 px-8 rounded-2xl bg-white text-dark font-bold text-lg flex items-center justify-between shadow-xl">
+                    <span>Book a Call</span>
+                    <i data-lucide="calendar"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <div class="h-12 md:h-16"></div>
+
+    <main class="relative z-0">
+        <section id="home"
+            class="relative h-screen flex items-center justify-center overflow-hidden bg-slate-50 dark:bg-dark">
+            <div class="absolute inset-0 z-0 pointer-events-none">
+                <div
+                    class="animate-blob1 absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 rounded-full blur-[120px]">
+                </div>
+                <div
+                    class="animate-blob2 absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-secondary/20 rounded-full blur-[140px]">
+                </div>
+                <div
+                    class="animate-pulse-opacity absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[40%] bg-indigo-500/10 rounded-full blur-[100px]">
+                </div>
+                <div class="absolute inset-0 grain-bg pointer-events-none"></div>
+            </div>
+
+            <div class="container mx-auto px-6 z-10 grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 reveal-left">
+                    <span class="text-primary font-mono text-lg mb-2 block font-bold">Hello Everyone</span>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-4 leading-tight text-slate-900 dark:text-white">
+                        Hi, I'm <br />
+                        <span class="text-gradient">AsinaPerumal</span>
+                    </h1>
+                    <div class="h-8 md:h-12 mb-6">
+                        <span id="typing-text"
+                            class="text-2xl md:text-3xl text-slate-500 dark:text-slate-400 border-r-2 border-primary pr-2 animate-pulse">Aspiring
+                            MERN</span>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg max-w-lg leading-relaxed mb-8">
+                        Frontend Web Developer transitioning into Full-Stack MERN Development.
+                        Passionate about building scalable web applications and solving complex problems.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="./AsinaPerumal_Portfolio.pdf" download
+                            class="px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-full font-bold text-white flex items-center gap-2 hover:shadow-2xl hover:shadow-primary/50 transition-all transform hover:-translate-y-1">
+                            <i data-lucide="download"></i> Download Resume
+                        </a>
+                        <a href="#projects"
+                            class="px-8 py-4 border-2 border-slate-300 dark:border-slate-700 rounded-full font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2 hover:border-primary hover:text-primary dark:hover:text-white transition-all backdrop-blur-sm">
+                            View Work <i data-lucide="arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative hidden md:block reveal-right">
+                    <div class="relative w-72 h-72 md:w-[380px] md:h-[380px] mx-auto">
+                        <div
+                            class="absolute inset-4 rounded-3xl bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-800 dark:to-slate-900 border border-slate-300 dark:border-slate-700 shadow-[0_20px_50px_rgba(99,102,241,0.2)] dark:shadow-[0_20px_50px_rgba(99,102,241,0.3)] flex items-center justify-center overflow-hidden relative group">
+                            <img src="./profile.jpeg" alt="AsinaPerumal"
+                                class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-all duration-500 group-hover:scale-110" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-slate-50/90 dark:from-dark/90 to-transparent pointer-events-none">
+                            </div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <div
+                                    class="flex items-center gap-3 bg-white/30 dark:bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20">
+                                    <div class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+                                    <span class="font-mono text-sm font-bold text-green-700 dark:text-green-400">Open to
+                                        work</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="absolute -top-4 -right-4 bg-white dark:bg-dark p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl z-10 animate-[bounce_4s_infinite]">
+                            <i data-lucide="code-2" class="text-primary w-8 h-8"></i>
+                        </div>
+                        <div
+                            class="absolute -bottom-6 -left-6 bg-white dark:bg-dark p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl z-10 animate-[bounce_5s_infinite_1s]">
+                            <i data-lucide="mouse-pointer-2" class="text-secondary w-8 h-8"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-24 relative bg-slate-50 dark:bg-dark/50 overflow-hidden reveal">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto" data-stagger="true">
+                    <div class="flex items-center gap-4 mb-12 stagger-item reveal-up">
+                        <div class="p-3 bg-primary/10 rounded-xl">
+                            <i data-lucide="user" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold dark:text-white">About Me</h2>
+                    </div>
+
+                    <div
+                        class="glass-card p-8 md:p-12 rounded-[2.5rem] relative overflow-hidden group hover:border-primary/30 transition-all duration-500 shadow-xl stagger-item reveal-up">
+                        <div
+                            class="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-[100px] -z-10 group-hover:bg-primary/10 transition-colors duration-700">
+                        </div>
+                        <div
+                            class="absolute -bottom-20 -left-20 w-64 h-64 bg-secondary/5 rounded-full blur-[100px] -z-10">
+                        </div>
+
+                        <div class="space-y-8 text-lg text-slate-600 dark:text-slate-300 leading-relaxed relative z-10">
+                            <p>
+                                Hello! I'm <span
+                                    class="text-slate-900 dark:text-white font-bold decoration-primary/30 underline decoration-4 underline-offset-4">AsinaPerumal</span>,
+                                a dedicated frontend developer with a strong foundation in modern web technologies. My
+                                journey began with a curiosity for how websites work, which quickly evolved into a
+                                passion for building interactive and user-friendly digital experiences.
+                            </p>
+                            <p>
+                                Currently, I am expanding my horizons by transitioning into <span
+                                    class="text-secondary font-bold">Full-Stack MERN Development</span>. I enjoy
+                                bridging the gap between design and engineering, ensuring that every project I touch is
+                                not only functional but also visually appealing and performant.
+                            </p>
+                            <p>
+                                When I'm not coding, you can find me solving algorithmic problems, exploring new tech
+                                trends, or contributing to open-source projects. I am always eager to learn, adapt, and
+                                grow in the ever-evolving tech landscape.
+                            </p>
+                        </div>
+
+                        <div class="mt-12 pt-10 border-t border-slate-200 dark:border-slate-800/50">
+                            <h3
+                                class="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em] mb-8 font-bold">
+                                Let's Connect</h3>
+                            <div class="flex flex-wrap gap-5">
+                                <a href="https://github.com/asiina-7" target="_blank"
+                                    class="flex items-center gap-3 px-7 py-3.5 bg-slate-200 dark:bg-slate-800/80 rounded-2xl hover:bg-white dark:hover:bg-white hover:text-primary dark:hover:text-primary transition-all shadow-md hover:shadow-primary/20 hover:-translate-y-1 group">
+                                    <i data-lucide="github"
+                                        class="group-hover:rotate-12 transition-transform text-slate-700 dark:text-slate-300 group-hover:text-primary"></i>
+                                    <span
+                                        class="font-semibold text-slate-700 dark:text-slate-200 group-hover:text-slate-900">GitHub</span>
+                                </a>
+                                <a href="https://linkedin.com" target="_blank"
+                                    class="flex items-center gap-3 px-7 py-3.5 bg-slate-200 dark:bg-slate-800/80 rounded-2xl hover:bg-white dark:hover:bg-white hover:text-primary dark:hover:text-primary transition-all shadow-md hover:shadow-primary/20 hover:-translate-y-1 group">
+                                    <i data-lucide="linkedin"
+                                        class="group-hover:rotate-12 transition-transform text-slate-700 dark:text-slate-300 group-hover:text-primary"></i>
+                                    <span
+                                        class="font-semibold text-slate-700 dark:text-slate-200 group-hover:text-slate-900">LinkedIn</span>
+                                </a>
+                                <a href="mailto:asina2002017@gmail.com"
+                                    class="flex items-center gap-3 px-7 py-3.5 bg-slate-200 dark:bg-slate-800/80 rounded-2xl hover:bg-white dark:hover:bg-white hover:text-primary dark:hover:text-primary transition-all shadow-md hover:shadow-primary/20 hover:-translate-y-1 group">
+                                    <i data-lucide="mail"
+                                        class="group-hover:rotate-12 transition-transform text-slate-700 dark:text-slate-300 group-hover:text-primary"></i>
+                                    <span
+                                        class="font-semibold text-slate-700 dark:text-slate-200 group-hover:text-slate-900">Email</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20 bg-slate-50 dark:bg-dark relative reveal">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col items-center gap-4 mb-16 text-center reveal-up">
+                    <div class="p-3 bg-primary/10 rounded-xl">
+                        <i data-lucide="star" class="w-8 h-8 text-primary"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold dark:text-white">Professional Projects</h2>
+                    <p class="text-slate-500 dark:text-slate-400 max-w-2xl text-lg">High-end, production-ready
+                        applications with complex architectures and polished UI/UX.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-24" data-stagger="true">
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2.5rem] overflow-hidden group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border border-slate-200 dark:border-white/5 h-full flex flex-col">
+                        <div class="h-64 md:h-80 relative overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./port.jpeg" alt="My Portfolio"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        </div>
+                        <div class="p-8 relative z-20 bg-white dark:bg-slate-900/40 flex flex-col flex-grow">
+                            <h3
+                                class="text-2xl font-bold dark:text-white group-hover:text-primary transition-colors mb-3">
+                                My Portfolio</h3>
+                            <p
+                                class="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 text-sm md:text-base leading-relaxed">
+                                A visually stunning and responsive personal portfolio showcasing my skills, projects,
+                                and professional journey using modern web technologies.</p>
+                            <div class="flex flex-wrap gap-2 mb-8"><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">HTML</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">CSS</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">JS</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">Tailwind</span>
+                            </div>
+                            <div class="mt-auto pt-4 flex flex-col sm:flex-row gap-3"><a
+                                    href="https://github.com/Asiina-7/AsinaPortfolio.git" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 border border-slate-300 dark:border-slate-700 rounded-2xl hover:bg-slate-100 dark:hover:bg-white dark:hover:text-dark transition-all font-bold text-slate-700 dark:text-slate-200 text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="code" class="w-4 h-4"></i> Source Code</a><a
+                                    href="https://asiina-7.github.io/AsinaPortfolio/" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-primary to-secondary hover:shadow-xl hover:shadow-primary/25 rounded-2xl text-white transition-all font-bold text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="rocket" class="w-4 h-4"></i> Live Demo</a></div>
+                        </div>
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2.5rem] overflow-hidden group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border border-slate-200 dark:border-white/5 h-full flex flex-col">
+                        <div class="h-64 md:h-80 relative overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./watch1.png" alt="Rhythm"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        </div>
+                        <div class="p-8 relative z-20 bg-white dark:bg-slate-900/40 flex flex-col flex-grow">
+                            <h3
+                                class="text-2xl font-bold dark:text-white group-hover:text-primary transition-colors mb-3">
+                                Rhythm-Beyond The Gears, A Heartbeats</h3>
+                            <p
+                                class="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 text-sm md:text-base leading-relaxed">
+                                A premium e-commerce interface for high-end timepieces. Features include a
+                                parallax-driven hero section, elegant product carousels, and a sophisticated minimalist
+                                design optimized for luxury branding.</p>
+                            <div class="flex flex-wrap gap-2 mb-8"><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">HTML</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">CSS</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">JS</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">Bootstrap</span>
+                            </div>
+                            <div class="mt-auto pt-4 flex flex-col sm:flex-row gap-3"><a
+                                    href="https://github.com/Asiina-7/Rhythm_Watch.git" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 border border-slate-300 dark:border-slate-700 rounded-2xl hover:bg-slate-100 dark:hover:bg-white dark:hover:text-dark transition-all font-bold text-slate-700 dark:text-slate-200 text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="code" class="w-4 h-4"></i> Source Code</a><a
+                                    href="https://asiina-7.github.io/Rhythm_Watch/" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-primary to-secondary hover:shadow-xl hover:shadow-primary/25 rounded-2xl text-white transition-all font-bold text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="rocket" class="w-4 h-4"></i> Live Demo</a></div>
+                        </div>
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2.5rem] overflow-hidden group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border border-slate-200 dark:border-white/5 h-full flex flex-col">
+                        <div class="h-64 md:h-80 relative overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./travel1.png" alt="Travel Website"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        </div>
+                        <div class="p-8 relative z-20 bg-white dark:bg-slate-900/40 flex flex-col flex-grow">
+                            <h3
+                                class="text-2xl font-bold dark:text-white group-hover:text-primary transition-colors mb-3">
+                                Travel Website - Explore the World</h3>
+                            <p
+                                class="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 text-sm md:text-base leading-relaxed">
+                                A comprehensive travel platform featuring trending destinations, personalized packages,
+                                and an immersive user experience designed for modern travelers.</p>
+                            <div class="flex flex-wrap gap-2 mb-8"><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">HTML</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">CSS</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">JS</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">AOS</span>
+                            </div>
+                            <div class="mt-auto pt-4 flex flex-col sm:flex-row gap-3"><a
+                                    href="https://github.com/Asiina-7/Travel-Website.git" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 border border-slate-300 dark:border-slate-700 rounded-2xl hover:bg-slate-100 dark:hover:bg-white dark:hover:text-dark transition-all font-bold text-slate-700 dark:text-slate-200 text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="code" class="w-4 h-4"></i> Source Code</a><a
+                                    href="https://asiina-7.github.io/Travel-Website/" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-primary to-secondary hover:shadow-xl hover:shadow-primary/25 rounded-2xl text-white transition-all font-bold text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="rocket" class="w-4 h-4"></i> Live Demo</a></div>
+                        </div>
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2.5rem] overflow-hidden group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border border-slate-200 dark:border-white/5 h-full flex flex-col">
+                        <div class="h-64 md:h-80 relative overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./chill1.png" alt="ChillByte Online Compiler"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        </div>
+                        <div class="p-8 relative z-20 bg-white dark:bg-slate-900/40 flex flex-col flex-grow">
+                            <h3
+                                class="text-2xl font-bold dark:text-white group-hover:text-primary transition-colors mb-3">
+                                ChillByte Online Compiler</h3>
+                            <p
+                                class="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 text-sm md:text-base leading-relaxed">
+                                A powerful and lightweight web-based code editor and compiler that supports multiple
+                                languages, providing a seamless coding experience directly in the browser.</p>
+                            <div class="flex flex-wrap gap-2 mb-8"><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">HTML</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">CSS</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">JS</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">CodeMirror</span>
+                            </div>
+                            <div class="mt-auto pt-4 flex flex-col sm:flex-row gap-3"><a
+                                    href="https://github.com/Asiina-7/ChillByte-Online_Compiler-.git" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 border border-slate-300 dark:border-slate-700 rounded-2xl hover:bg-slate-100 dark:hover:bg-white dark:hover:text-dark transition-all font-bold text-slate-700 dark:text-slate-200 text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="code" class="w-4 h-4"></i> Source Code</a><a
+                                    href="https://asiina-7.github.io/ChillByte-Online_Compiler-/" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-primary to-secondary hover:shadow-xl hover:shadow-primary/25 rounded-2xl text-white transition-all font-bold text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="rocket" class="w-4 h-4"></i> Live Demo</a></div>
+                        </div>
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2.5rem] overflow-hidden group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border border-slate-200 dark:border-white/5 h-full flex flex-col">
+                        <div class="h-64 md:h-80 relative overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./pac1.png" alt="Pacman Retro Game"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        </div>
+                        <div class="p-8 relative z-20 bg-white dark:bg-slate-900/40 flex flex-col flex-grow">
+                            <h3
+                                class="text-2xl font-bold dark:text-white group-hover:text-primary transition-colors mb-3">
+                                Pacman Retro Game - Classic Arcade Experience</h3>
+                            <p
+                                class="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 text-sm md:text-base leading-relaxed">
+                                A high-fidelity recreation of the classic Pacman arcade game, built with Vanilla
+                                JavaScript and HTML5 Canvas. Features smooth animations, ghost AI logic, and responsive
+                                controls.</p>
+                            <div class="flex flex-wrap gap-2 mb-8"><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">HTML5</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">CSS3</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">JavaScript</span>
+                            </div>
+                            <div class="mt-auto pt-4 flex flex-col sm:flex-row gap-3"><a
+                                    href="https://github.com/Asiina-7/Pacman.git" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 border border-slate-300 dark:border-slate-700 rounded-2xl hover:bg-slate-100 dark:hover:bg-white dark:hover:text-dark transition-all font-bold text-slate-700 dark:text-slate-200 text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="code" class="w-4 h-4"></i> Source Code</a><a
+                                    href="https://asiina-7.github.io/Pacman/" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-primary to-secondary hover:shadow-xl hover:shadow-primary/25 rounded-2xl text-white transition-all font-bold text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="rocket" class="w-4 h-4"></i> Live Demo</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col items-center gap-4 mb-16 pt-20 border-t border-slate-200 dark:border-slate-800 text-center reveal-up">
+                    <div class="p-3 bg-secondary/10 rounded-xl">
+                        <i data-lucide="rocket" class="w-8 h-8 text-secondary"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold dark:text-white">Mini Projects</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-stagger="true">
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2.5rem] overflow-hidden group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border border-slate-200 dark:border-white/5 h-full flex flex-col scale-95 hover:scale-100">
+                        <div class="h-56 relative overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./todo1.png" alt="Interactive To-Do List"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        </div>
+                        <div class="p-6 relative z-20 bg-white dark:bg-slate-900/40 flex flex-col flex-grow">
+                            <h3
+                                class="text-xl font-bold dark:text-white group-hover:text-primary transition-colors mb-3">
+                                Interactive To-Do List</h3>
+                            <p
+                                class="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 text-sm md:text-base leading-relaxed">
+                                A sleek and functional task management application featuring local storage persistence,
+                                task categories, and smooth drag-and-drop interactions.</p>
+                            <div class="flex flex-wrap gap-2 mb-8"><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">HTML5</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">CSS3</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">JavaScript</span>
+                            </div>
+                            <div class="mt-auto pt-4 flex flex-col sm:flex-row gap-3">
+                                <a href="https://github.com/Asiina-7/To-Do_list.git" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 border border-slate-300 dark:border-slate-700 rounded-2xl hover:bg-slate-100 dark:hover:bg-white dark:hover:text-dark transition-all font-bold text-slate-700 dark:text-slate-200 text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="code" class="w-4 h-4"></i> Code</a>
+                                <a href="https://asiina-7.github.io/To-Do_list/" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-primary to-secondary hover:shadow-xl hover:shadow-primary/25 rounded-2xl text-white transition-all font-bold text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="rocket" class="w-4 h-4"></i> Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2.5rem] overflow-hidden group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border border-slate-200 dark:border-white/5 h-full flex flex-col scale-95 hover:scale-100">
+                        <div class="h-56 relative overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./flappy1 (1).png" alt="Flappy Bird Retro Game"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        </div>
+                        <div class="p-6 relative z-20 bg-white dark:bg-slate-900/40 flex flex-col flex-grow">
+                            <h3
+                                class="text-xl font-bold dark:text-white group-hover:text-primary transition-colors mb-3">
+                                Flappy Bird Retro Game</h3>
+                            <p
+                                class="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 text-sm md:text-base leading-relaxed">
+                                A pixel-perfect recreation of the viral Flappy Bird game, featuring physics-based
+                                movement, high-score tracking, and addictive arcade gameplay.</p>
+                            <div class="flex flex-wrap gap-2 mb-8"><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">HTML5</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">CSS3</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">JavaScript</span>
+                            </div>
+                            <div class="mt-auto pt-4 flex flex-col sm:flex-row gap-3">
+                                <a href="https://github.com/Asiina-7/Flappy-Bird-Game.git" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 border border-slate-300 dark:border-slate-700 rounded-2xl hover:bg-slate-100 dark:hover:bg-white dark:hover:text-dark transition-all font-bold text-slate-700 dark:text-slate-200 text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="code" class="w-4 h-4"></i> Code</a>
+                                <a href="https://asiina-7.github.io/Flappy-Bird-Game/" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-primary to-secondary hover:shadow-xl hover:shadow-primary/25 rounded-2xl text-white transition-all font-bold text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="rocket" class="w-4 h-4"></i> Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2.5rem] overflow-hidden group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border border-slate-200 dark:border-white/5 h-full flex flex-col scale-95 hover:scale-100">
+                        <div class="h-56 relative overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./cal1.jpeg" alt="Minimalist Calculator"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        </div>
+                        <div class="p-6 relative z-20 bg-white dark:bg-slate-900/40 flex flex-col flex-grow">
+                            <h3
+                                class="text-xl font-bold dark:text-white group-hover:text-primary transition-colors mb-3">
+                                Minimalist Calculator</h3>
+                            <p
+                                class="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 text-sm md:text-base leading-relaxed">
+                                A clean and responsive calculator app designed for basic arithmetic operations with a
+                                focus on modern UI and intuitive user interaction.</p>
+                            <div class="flex flex-wrap gap-2 mb-8"><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">HTML5</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">CSS3</span><span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-primary rounded-lg border border-slate-200 dark:border-slate-700">JavaScript</span>
+                            </div>
+                            <div class="mt-auto pt-4 flex flex-col sm:flex-row gap-3">
+                                <a href="https://github.com/Asiina-7/Calculator.git" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 border border-slate-300 dark:border-slate-700 rounded-2xl hover:bg-slate-100 dark:hover:bg-white dark:hover:text-dark transition-all font-bold text-slate-700 dark:text-slate-200 text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="code" class="w-4 h-4"></i> Code</a>
+                                <a href="https://asiina-7.github.io/Calculator/" target="_blank"
+                                    class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-primary to-secondary hover:shadow-xl hover:shadow-primary/25 rounded-2xl text-white transition-all font-bold text-xs md:text-sm uppercase tracking-wider hover:-translate-y-1"><i
+                                        data-lucide="rocket" class="w-4 h-4"></i> Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="internship" class="py-24 relative overflow-hidden bg-slate-50 dark:bg-dark/30 reveal">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col items-center gap-4 mb-20 text-center reveal-up">
+                    <div class="p-4 bg-primary/10 rounded-2xl mb-2">
+                        <i data-lucide="briefcase" class="w-10 h-10 text-primary"></i>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold dark:text-white">Internship Journey</h2>
+                </div>
+
+                <div class="relative max-w-5xl mx-auto space-y-16" data-stagger="true">
+                    <div class="stagger-item reveal-up flex flex-col md:flex-row gap-8 items-center ">
+                        <div class="w-full md:w-[45%]">
+                            <div
+                                class="glass-card p-8 rounded-[2rem] relative border border-slate-200 dark:border-white/10 shadow-xl group overflow-hidden hover:-translate-y-1 transition-transform">
+                                <div
+                                    class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -z-10 group-hover:bg-primary/10 transition-colors">
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                                    <div>
+                                        <h3
+                                            class="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                            Project Intern</h3>
+                                        <h4 class="text-secondary font-semibold text-lg">BLUEKODE SOLUTIONS</h4>
+                                    </div>
+                                    <span
+                                        class="shrink-0 px-4 py-1.5 bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold text-slate-500 dark:text-slate-300 rounded-full border border-slate-200 dark:border-slate-700 flex items-center gap-2 self-start sm:self-center">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-primary"></i> AUGUST 2025 -
+                                        PRESENT
+                                    </span>
+                                </div>
+                                <ul class="space-y-4">
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed">
+                                        <span class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></span>
+                                        Developing and maintaining responsive web applications using Vanilla JavaScript
+                                        (ES6+), ensuring cross-browser compatibility and optimal performance.
+                                    </li>
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed">
+                                        <span class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></span>
+                                        Translating complex UI/UX designs into clean, maintainable, and semantic
+                                        HTML5/CSS3 code with a focus on modern aesthetic standards.
+                                    </li>
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed">
+                                        <span class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></span>
+                                        Collaborating with senior developers to implement dynamic features and
+                                        interactive components that enhance user engagement.
+                                    </li>
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed">
+                                        <span class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></span>
+                                        Utilizing professional development workflows including Git for version control
+                                        and participating in code reviews to ensure high code quality.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="hidden md:block md:w-[45%]"></div>
+                    </div>
+
+                    <!-- Codeit Solutions AI Internship -->
+                    <div class="stagger-item reveal-up flex flex-col md:flex-row-reverse gap-8 items-center">
+                        <div class="w-full md:w-[45%]">
+                            <div
+                                class="glass-card p-8 rounded-[2rem] relative border border-slate-200 dark:border-white/10 shadow-xl group overflow-hidden hover:-translate-y-1 transition-transform">
+                                <div
+                                    class="absolute top-0 left-0 w-32 h-32 bg-secondary/5 rounded-full blur-3xl -z-10 group-hover:bg-secondary/10 transition-colors">
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                                    <div>
+                                        <h3
+                                            class="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-secondary transition-colors">
+                                            AI Intern</h3>
+                                        <h4 class="text-primary font-semibold text-lg">CODETECH IT SOLUTIONS PRIVATE
+                                            LIMITED</h4>
+                                    </div>
+                                    <div class="flex flex-col gap-2 self-start sm:self-center">
+                                        <span
+                                            class="shrink-0 px-4 py-1.5 bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold text-slate-500 dark:text-slate-300 rounded-full border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-primary"></i> 27 JAN 2026
+                                            – 24 FEB 2026
+                                        </span>
+                                        <span
+                                            class="shrink-0 px-4 py-1.5 bg-green-100 dark:bg-green-900/30 text-xs font-mono font-bold text-green-700 dark:text-green-400 rounded-full border border-green-200 dark:border-green-700/50 flex items-center gap-2">
+                                            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> CERTIFIED
+                                        </span>
+                                    </div>
+                                </div>
+                                <ul class="space-y-4 mb-6">
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed">
+                                        <span class="w-2 h-2 rounded-full bg-secondary mt-2 shrink-0"></span>
+                                        Explored core Artificial Intelligence concepts including machine learning
+                                        algorithms, neural networks, and data preprocessing techniques.
+                                    </li>
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed">
+                                        <span class="w-2 h-2 rounded-full bg-secondary mt-2 shrink-0"></span>
+                                        Worked on real-world AI projects using Python, applying NLP and computer vision
+                                        tools to build intelligent applications.
+                                    </li>
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed">
+                                        <span class="w-2 h-2 rounded-full bg-secondary mt-2 shrink-0"></span>
+                                        Gained hands-on experience with popular AI frameworks and libraries, bridging
+                                        theoretical knowledge with practical implementation.
+                                    </li>
+                                </ul>
+                                <a href="./Internship_certificate.pdf" target="_blank"
+                                    class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5 transition-all">
+                                    <i data-lucide="file-text" class="w-4 h-4"></i> View Certificate
+                                </a>
+                            </div>
+                        </div>
+                        <div class="hidden md:block md:w-[45%]"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <div id="skills" class="py-24 bg-dark relative overflow-hidden reveal">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-16 max-w-3xl mx-auto reveal-up">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Technical Expertise</h2>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6" data-stagger="true">
+
+                    <!-- HTML5 -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center rounded-xl bg-orange-500/10 group-hover:bg-orange-500/20 transition-colors">
+                            <span class="text-3xl font-extrabold text-orange-500">5</span>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide">HTML5</p>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-orange-500 rounded-full" style="width:100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- CSS3 -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center rounded-xl bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors">
+                            <span class="text-3xl font-extrabold text-blue-400">3</span>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide">CSS3</p>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-400 rounded-full" style="width:90%"></div>
+                        </div>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center rounded-xl bg-yellow-500/10 group-hover:bg-yellow-500/20 transition-colors">
+                            <span class="text-3xl font-extrabold text-yellow-400">JS</span>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide">JavaScript</p>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-yellow-400 rounded-full" style="width:89%"></div>
+                        </div>
+                    </div>
+
+                    <!-- React.js -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center rounded-xl bg-cyan-400/10 group-hover:bg-cyan-400/20 transition-colors">
+                            <i data-lucide="atom" class="w-8 h-8 text-cyan-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide">React.js</p>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-cyan-400 rounded-full" style="width:80%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Node.js -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center rounded-xl bg-green-600/10 group-hover:bg-green-600/20 transition-colors">
+                            <i data-lucide="server" class="w-8 h-8 text-green-500"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide">Node.js</p>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-green-500 rounded-full" style="width:90%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Express.js -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center rounded-xl bg-slate-400/10 group-hover:bg-slate-400/20 transition-colors">
+                            <i data-lucide="zap" class="w-8 h-8 text-slate-300"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide">Express.js</p>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-slate-300 rounded-full" style="width:75%"></div>
+                        </div>
+                    </div>
+
+                    <!-- MongoDB -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center rounded-xl bg-green-500/10 group-hover:bg-green-500/20 transition-colors">
+                            <i data-lucide="database" class="w-8 h-8 text-green-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide">MongoDB</p>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-green-400 rounded-full" style="width:70%"></div>
+                        </div>
+                    </div>
+
+                    <!-- SQL -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center rounded-xl bg-indigo-500/10 group-hover:bg-indigo-500/20 transition-colors">
+                            <i data-lucide="table" class="w-8 h-8 text-indigo-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide">SQL</p>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-indigo-400 rounded-full" style="width:90%"></div>
+                        </div>
+                    </div>
+                    <!-- Python -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center rounded-xl bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors">
+                            <i data-lucide="file-code-2" class="w-8 h-8 text-blue-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide">Python</p>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-400 rounded-full" style="width:90%"></div>
+                        </div>
+                    </div>
+
+                    <!-- PHP -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center rounded-xl bg-purple-500/10 group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="server-cog" class="w-8 h-8 text-purple-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide">PHP</p>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-purple-400 rounded-full" style="width:80%"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Soft Skills Section -->
+        <section class="py-20 bg-dark relative overflow-hidden reveal">
+            <div class="absolute inset-0 pointer-events-none z-0">
+                <div class="absolute top-0 right-0 w-[40%] h-[60%] bg-secondary/5 rounded-full blur-[120px]"></div>
+                <div class="absolute bottom-0 left-0 w-[40%] h-[60%] bg-primary/5 rounded-full blur-[120px]"></div>
+            </div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-14 reveal-up">
+                    <div class="inline-flex items-center gap-3 p-4 bg-secondary/10 rounded-2xl mb-4">
+                        <i data-lucide="users" class="w-10 h-10 text-secondary"></i>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-3">Soft Skills</h2>
+                    <p class="text-slate-400 max-w-xl mx-auto">People-first traits that drive collaboration, growth, and
+                        effective teamwork.</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 max-w-4xl mx-auto" data-stagger="true">
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-secondary/40 hover:shadow-lg hover:shadow-secondary/10 transition-all duration-300 group cursor-default">
+                        <div
+                            class="w-14 h-14 flex items-center justify-center rounded-xl bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors">
+                            <i data-lucide="message-circle" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide text-center">Communication</p>
+
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-secondary/40 hover:shadow-lg hover:shadow-secondary/10 transition-all duration-300 group cursor-default">
+                        <div
+                            class="w-14 h-14 flex items-center justify-center rounded-xl bg-purple-500/10 group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="layout-dashboard" class="w-7 h-7 text-purple-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide text-center">Management Skills</p>
+
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-secondary/40 hover:shadow-lg hover:shadow-secondary/10 transition-all duration-300 group cursor-default">
+                        <div
+                            class="w-14 h-14 flex items-center justify-center rounded-xl bg-orange-500/10 group-hover:bg-orange-500/20 transition-colors">
+                            <i data-lucide="puzzle" class="w-7 h-7 text-orange-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide text-center">Problem Solving</p>
+
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-secondary/40 hover:shadow-lg hover:shadow-secondary/10 transition-all duration-300 group cursor-default">
+                        <div
+                            class="w-14 h-14 flex items-center justify-center rounded-xl bg-cyan-500/10 group-hover:bg-cyan-500/20 transition-colors">
+                            <i data-lucide="brain" class="w-7 h-7 text-cyan-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide text-center">Critical Thinking</p>
+
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-secondary/40 hover:shadow-lg hover:shadow-secondary/10 transition-all duration-300 group cursor-default">
+                        <div
+                            class="w-14 h-14 flex items-center justify-center rounded-xl bg-yellow-500/10 group-hover:bg-yellow-500/20 transition-colors">
+                            <i data-lucide="crown" class="w-7 h-7 text-yellow-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide text-center">Leadership</p>
+
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-secondary/40 hover:shadow-lg hover:shadow-secondary/10 transition-all duration-300 group cursor-default">
+                        <div
+                            class="w-14 h-14 flex items-center justify-center rounded-xl bg-green-500/10 group-hover:bg-green-500/20 transition-colors">
+                            <i data-lucide="refresh-cw" class="w-7 h-7 text-green-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide text-center">Adaptability</p>
+
+                    </div>
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-secondary/40 hover:shadow-lg hover:shadow-secondary/10 transition-all duration-300 group cursor-default">
+                        <div
+                            class="w-14 h-14 flex items-center justify-center rounded-xl bg-pink-500/10 group-hover:bg-pink-500/20 transition-colors">
+                            <i data-lucide="users" class="w-7 h-7 text-pink-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide text-center">TeamWork</p>
+
+                    </div>
+
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-2xl p-6 flex flex-col items-center gap-3 border border-white/10 hover:border-secondary/40 hover:shadow-lg hover:shadow-secondary/10 transition-all duration-300 group cursor-default">
+                        <div
+                            class="w-14 h-14 flex items-center justify-center rounded-xl bg-teal-500/10 group-hover:bg-teal-500/20 transition-colors">
+                            <i data-lucide="clock" class="w-7 h-7 text-teal-400"></i>
+                        </div>
+                        <p class="text-white font-semibold text-sm tracking-wide text-center">Time Management</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="py-24 relative overflow-hidden bg-slate-50 dark:bg-dark/30 reveal">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col items-center gap-4 mb-20 text-center reveal-up">
+                    <div class="p-4 bg-primary/10 rounded-2xl mb-2">
+                        <i data-lucide="graduation-cap" class="w-10 h-10 text-primary"></i>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold dark:text-white">Education</h2>
+                </div>
+
+                <div class="relative max-w-5xl mx-auto space-y-16" data-stagger="true">
+                    <!-- College Timeline Item -->
+                    <div class="stagger-item reveal-up flex flex-col md:flex-row gap-8 items-center">
+                        <div class="w-full md:w-[45%]">
+                            <div
+                                class="glass-card p-8 rounded-[2rem] relative border border-slate-200 dark:border-white/10 shadow-xl group overflow-hidden hover:-translate-y-1 transition-transform">
+                                <div
+                                    class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -z-10 group-hover:bg-primary/10 transition-colors">
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                                    <div>
+                                        <h3
+                                            class="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                            Bachelor of Science in Information Technology</h3>
+                                        <h4 class="text-secondary font-semibold text-lg flex items-start gap-1">
+                                            <i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0"></i>
+                                            Government Arts College (Autonomous), Coimbatore
+                                        </h4>
+                                    </div>
+                                    <span
+                                        class="shrink-0 px-4 py-1.5 bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold text-slate-500 dark:text-slate-300 rounded-full border border-slate-200 dark:border-slate-700 flex items-center gap-2 self-start sm:self-center">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-primary"></i> 2023 - 2026
+                                    </span>
+                                </div>
+                                <ul class="space-y-4">
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed">
+                                        <span class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></span>Bharathiar
+                                        University
+                                    </li>
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed">
+                                        <span class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></span>Currently
+                                        Pursuing
+                                    </li>
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed font-semibold">
+                                        <span class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></span>Current CGPA:
+                                        8.2
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="hidden md:block md:w-[45%]"></div>
+                    </div>
+
+                    <!-- HSC Timeline Item -->
+                    <div class="stagger-item reveal-up flex flex-col md:flex-row-reverse gap-8 items-center">
+                        <div class="w-full md:w-[45%]">
+                            <div
+                                class="glass-card p-8 rounded-[2rem] relative border border-slate-200 dark:border-white/10 shadow-xl group overflow-hidden hover:-translate-y-1 transition-transform">
+                                <div
+                                    class="absolute top-0 left-0 w-32 h-32 bg-secondary/5 rounded-full blur-3xl -z-10 group-hover:bg-secondary/10 transition-colors">
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                                    <div>
+                                        <h3
+                                            class="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-secondary transition-colors">
+                                            HSC</h3>
+                                        <h4 class="text-primary font-semibold text-lg max-w-sm flex items-start gap-1">
+                                            <i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0"></i>
+                                            Sowdambikka Matric Girls Hr. Sec. School, Thuraiyur, Trichy - 621010
+                                        </h4>
+                                    </div>
+                                    <span
+                                        class="shrink-0 px-4 py-1.5 bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold text-slate-500 dark:text-slate-300 rounded-full border border-slate-200 dark:border-slate-700 flex items-center gap-2 self-start sm:self-center">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-secondary"></i> 2022
+                                    </span>
+                                </div>
+                                <ul class="space-y-4">
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed font-semibold">
+                                        <span class="w-2 h-2 rounded-full bg-secondary mt-2 shrink-0"></span>CGPA: 7.9
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="hidden md:block md:w-[45%]"></div>
+                    </div>
+
+                    <!-- SSLC Timeline Item -->
+                    <div class="stagger-item reveal-up flex flex-col md:flex-row gap-8 items-center">
+                        <div class="w-full md:w-[45%]">
+                            <div
+                                class="glass-card p-8 rounded-[2rem] relative border border-slate-200 dark:border-white/10 shadow-xl group overflow-hidden hover:-translate-y-1 transition-transform">
+                                <div
+                                    class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -z-10 group-hover:bg-primary/10 transition-colors">
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                                    <div>
+                                        <h3
+                                            class="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                            SSLC</h3>
+                                        <h4
+                                            class="text-secondary font-semibold text-lg max-w-sm flex items-start gap-1">
+                                            <i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0"></i>
+                                            Sowdambikka Matric Girls Hr. Sec. School, Thuraiyur, Trichy - 621010
+                                        </h4>
+                                    </div>
+                                    <span
+                                        class="shrink-0 px-4 py-1.5 bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold text-slate-500 dark:text-slate-300 rounded-full border border-slate-200 dark:border-slate-700 flex items-center gap-2 self-start sm:self-center">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-primary"></i> 2020
+                                    </span>
+                                </div>
+                                <ul class="space-y-4">
+                                    <li
+                                        class="text-slate-600 dark:text-slate-400 text-sm md:text-base flex gap-3 leading-relaxed font-semibold">
+                                        <span class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></span>CGPA: 9.7
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="hidden md:block md:w-[45%]"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications"
+            class="py-20 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-dark dark:to-slate-900 reveal">
+            <div class="container mx-auto px-6">
+
+                <!-- Section Header -->
+                <div class="flex flex-col items-center gap-4 mb-16 text-center reveal-up">
+                    <div class="p-4 bg-secondary/10 rounded-2xl">
+                        <i data-lucide="award" class="w-10 h-10 text-secondary"></i>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold dark:text-white">Certifications</h2>
+                    <p class="text-slate-500 dark:text-slate-400 max-w-xl">Credentials and achievements earned through
+                        continuous learning and professional development.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" data-stagger="true">
+
+                    <!-- Simplilearn Certificate -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2rem] overflow-hidden group border border-slate-200 dark:border-white/5 hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1 flex flex-col">
+                        <div class="h-48 overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./simpli learn.jpeg" alt="Project Management Fundamentals - Simplilearn"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow bg-white dark:bg-slate-900/40">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span
+                                    class="px-2 py-0.5 text-[10px] font-bold uppercase bg-primary/10 text-primary rounded-lg tracking-wider">Simplilearn</span>
+                            </div>
+                            <h3 class="text-lg font-bold dark:text-white mb-4">Project Management Fundamentals</h3>
+                            <a href="./simpli learn.jpeg" target="_blank"
+                                class="mt-auto inline-flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all">
+                                <i data-lucide="eye" class="w-4 h-4"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Python Certificate -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2rem] overflow-hidden group border border-slate-200 dark:border-white/5 hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1 flex flex-col">
+                        <div class="h-48 overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./python.jpeg" alt="Python Certificate"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow bg-white dark:bg-slate-900/40">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span
+                                    class="px-2 py-0.5 text-[10px] font-bold uppercase bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 rounded-lg tracking-wider">Python</span>
+                            </div>
+                            <h3 class="text-lg font-bold dark:text-white mb-4">Foundation of Coding With Python</h3>
+                            <a href="./python.jpeg" target="_blank"
+                                class="mt-auto inline-flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all">
+                                <i data-lucide="eye" class="w-4 h-4"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Language Certificate -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2rem] overflow-hidden group border border-slate-200 dark:border-white/5 hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1 flex flex-col">
+                        <div class="h-48 overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./lang.jpeg" alt="Language Certificate"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow bg-white dark:bg-slate-900/40">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span
+                                    class="px-2 py-0.5 text-[10px] font-bold uppercase bg-green-500/10 text-green-600 dark:text-green-400 rounded-lg tracking-wider">Language</span>
+                            </div>
+                            <h3 class="text-lg font-bold dark:text-white mb-4">English Language for Communication</h3>
+                            <a href="./lang.jpeg" target="_blank"
+                                class="mt-auto inline-flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all">
+                                <i data-lucide="eye" class="w-4 h-4"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cybersecurity Certificate -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2rem] overflow-hidden group border border-slate-200 dark:border-white/5 hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1 flex flex-col">
+                        <div class="h-48 overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./cyber.jpeg" alt="Cybersecurity Certificate"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow bg-white dark:bg-slate-900/40">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span
+                                    class="px-2 py-0.5 text-[10px] font-bold uppercase bg-red-500/10 text-red-600 dark:text-red-400 rounded-lg tracking-wider">Cybersecurity</span>
+                            </div>
+                            <h3 class="text-lg font-bold dark:text-white mb-4">Cybersecurity Workshop
+                            </h3>
+                            <a href="./cyber.jpeg" target="_blank"
+                                class="mt-auto inline-flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all">
+                                <i data-lucide="eye" class="w-4 h-4"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- AI Internship Certificate (PDF) -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2rem] overflow-hidden group border border-slate-200 dark:border-white/5 hover:shadow-xl hover:shadow-secondary/10 transition-all duration-500 hover:-translate-y-1 flex flex-col">
+                        <div
+                            class="h-48 flex items-center justify-center bg-gradient-to-br from-primary/10 to-secondary/10 dark:from-primary/5 dark:to-secondary/5 shrink-0">
+                            <i data-lucide="file-text"
+                                class="w-20 h-20 text-secondary opacity-60 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow bg-white dark:bg-slate-900/40">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span
+                                    class="px-2 py-0.5 text-[10px] font-bold uppercase bg-secondary/10 text-secondary rounded-lg tracking-wider">AI
+                                    · Internship</span>
+                                <span
+                                    class="px-2 py-0.5 text-[10px] font-bold uppercase bg-green-500/10 text-green-600 dark:text-green-400 rounded-lg tracking-wider">✓
+                                    Certified</span>
+                            </div>
+                            <h3 class="text-lg font-bold dark:text-white mb-1">AI Internship Certificate</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mb-4">CODETECH IT SOLUTIONS PRIVATE
+                                LIMITED &middot; Jan – Feb 2026</p>
+                            <a href="./Internship_certificate.pdf" target="_blank"
+                                class="mt-auto inline-flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all">
+                                <i data-lucide="file-text" class="w-4 h-4"></i> View / Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Salesforce AgentBlazer Champion Certificate -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2rem] overflow-hidden group border border-slate-200 dark:border-white/5 hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1 flex flex-col">
+                        <div class="h-48 overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./sales.jpeg" alt="Salesforce AgentBlazer Champion"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow bg-white dark:bg-slate-900/40">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span
+                                    class="px-2 py-0.5 text-[10px] font-bold uppercase bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-lg tracking-wider">Salesforce</span>
+                            </div>
+                            <h3 class="text-lg font-bold dark:text-white mb-4">Salesforce AgentBlazer Champion</h3>
+                            <a href="./sales.jpeg" target="_blank"
+                                class="mt-auto inline-flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all">
+                                <i data-lucide="eye" class="w-4 h-4"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Web Development Certificate -->
+                    <div
+                        class="stagger-item reveal-up glass-card rounded-[2rem] overflow-hidden group border border-slate-200 dark:border-white/5 hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1 flex flex-col">
+                        <div class="h-48 overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <img src="./web.jpeg" alt="Fundamentals of Web Development"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow bg-white dark:bg-slate-900/40">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span
+                                    class="px-2 py-0.5 text-[10px] font-bold uppercase bg-orange-500/10 text-orange-600 dark:text-orange-400 rounded-lg tracking-wider">Web
+                                    Dev</span>
+                            </div>
+                            <h3 class="text-lg font-bold dark:text-white mb-4">Fundamentals of Web Development</h3>
+                            <a href="./web.jpeg" target="_blank"
+                                class="mt-auto inline-flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all">
+                                <i data-lucide="eye" class="w-4 h-4"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 relative bg-dark overflow-hidden reveal">
+
+            <!-- Background blobs -->
+            <div class="absolute inset-0 pointer-events-none z-0">
+                <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/10 rounded-full blur-[120px]">
+                </div>
+                <div
+                    class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/10 rounded-full blur-[140px]">
+                </div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10">
+
+                <!-- Section Header -->
+                <div class="flex flex-col items-center gap-4 mb-16 text-center reveal-up">
+                    <div class="p-4 bg-primary/10 rounded-2xl">
+                        <i data-lucide="calendar" class="w-10 h-10 text-primary"></i>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white">Let's Connect</h2>
+                    <p class="text-slate-400 max-w-xl text-lg">Share your thoughts, ideas, or let's collaborate on
+                        something
+                        exciting!</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-start">
+
+                    <!-- Left: Contact Info + Availability -->
+                    <div class="space-y-6 reveal-left">
+
+
+                        <!-- Contact Info Cards -->
+                        <div class="space-y-4">
+                            <a href="mailto:asina200107@gmail.com"
+                                class="flex items-center gap-5 glass-card p-5 rounded-2xl border border-white/10 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group hover:-translate-y-0.5">
+                                <div
+                                    class="w-12 h-12 flex items-center justify-center rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors shrink-0">
+                                    <i data-lucide="mail" class="w-6 h-6 text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-500 text-xs font-mono uppercase tracking-wider mb-0.5">Email
+                                    </p>
+                                    <p class="text-white font-semibold">asina200107@gmail.com</p>
+                                </div>
+                                <i data-lucide="arrow-right"
+                                    class="w-4 h-4 text-slate-600 group-hover:text-primary ml-auto transition-colors"></i>
+                            </a>
+
+                            <a href="https://linkedin.com" target="_blank"
+                                class="flex items-center gap-5 glass-card p-5 rounded-2xl border border-white/10 hover:border-secondary/30 hover:shadow-lg hover:shadow-secondary/10 transition-all duration-300 group hover:-translate-y-0.5">
+                                <div
+                                    class="w-12 h-12 flex items-center justify-center rounded-xl bg-secondary/10 group-hover:bg-secondary/20 transition-colors shrink-0">
+                                    <i data-lucide="linkedin" class="w-6 h-6 text-secondary"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-500 text-xs font-mono uppercase tracking-wider mb-0.5">LinkedIn
+                                    </p>
+                                    <p class="text-white font-semibold">linkedin.com/in/asinaPerumal</p>
+                                </div>
+                                <i data-lucide="arrow-right"
+                                    class="w-4 h-4 text-slate-600 group-hover:text-secondary ml-auto transition-colors"></i>
+                            </a>
+
+                            <div class="flex items-center gap-5 glass-card p-5 rounded-2xl border border-white/10">
+                                <div
+                                    class="w-12 h-12 flex items-center justify-center rounded-xl bg-indigo-500/10 shrink-0">
+                                    <i data-lucide="map-pin" class="w-6 h-6 text-indigo-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-500 text-xs font-mono uppercase tracking-wider mb-0.5">Location
+                                    </p>
+                                    <p class="text-white font-semibold">Tamil Nadu, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Booking Form -->
+                    <div class="reveal-right">
+                        <div class="glass-card rounded-[2rem] p-8 md:p-10 border border-white/10">
+                            <h3 class="text-white font-bold text-xl mb-2">Send me a message</h3>
+                            <p class="text-slate-400 text-sm mb-8">Fill in the details below and I'll get back to you
+                                within 24 hours.</p>
+
+                            <form id="contact-form" class="space-y-5" onsubmit="handleContactForm(event)">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div class="space-y-2">
+                                        <label class="text-slate-400 text-xs font-mono uppercase tracking-wider">Your
+                                            Name</label>
+                                        <input type="text" name="from_name" placeholder="Your name" required
+                                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-primary/50 focus:bg-white/8 transition-all text-sm" />
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="text-slate-400 text-xs font-mono uppercase tracking-wider">Email
+                                            Address</label>
+                                        <input type="email" name="from_email" placeholder="you@email.com" required
+                                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-primary/50 focus:bg-white/8 transition-all text-sm" />
+                                    </div>
+                                </div>
+
+
+                                <div class="space-y-2">
+                                    <label
+                                        class="text-slate-400 text-xs font-mono uppercase tracking-wider">Message</label>
+                                    <textarea rows="4" name="message" placeholder="Share your thoughts" required
+                                        class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-all text-sm resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" id="submit-btn"
+                                    class="w-full py-4 bg-gradient-to-r from-primary to-secondary rounded-xl font-bold text-white flex items-center justify-center gap-3 hover:shadow-2xl hover:shadow-primary/30 transition-all hover:-translate-y-0.5 text-sm uppercase tracking-wider">
+                                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                                    Let's Connect
+                                </button>
+
+                                <!-- Success message -->
+                                <div id="form-success"
+                                    class="hidden text-center py-4 px-6 bg-green-500/10 border border-green-500/20 rounded-xl">
+                                    <p class="text-green-400 font-semibold flex items-center justify-center gap-2">
+                                        <i data-lucide="check-circle" class="w-5 h-5"></i>
+                                        Message sent! I'll get back to you soon.
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer
+        class="py-8 text-center text-slate-500 text-sm bg-white dark:bg-dark border-t border-slate-200 dark:border-slate-800">
+        <p>&copy; 2026 AsinaPerumal. All rights reserved.</p>
+        <p class="mt-2 text-xs">Built with HTML, CSS & Vanilla JS</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const success = document.getElementById('form-success');
+            // Loading state
+            btn.disabled = true;
+            btn.innerHTML = '<svg class="animate-spin w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg> Sending\u2026';
+
+            emailjs.sendForm('service_rspx3bm', 'template_odvsk0m', '#contact-form')
+                .then(() => {
+                    btn.classList.add('hidden');
+                    success.classList.remove('hidden');
+                    document.getElementById('contact-form').reset();
+                    lucide.createIcons();
+                    setTimeout(() => {
+                        btn.classList.remove('hidden');
+                        btn.disabled = false;
+                        btn.innerHTML = '<i data-lucide="calendar" class="w-5 h-5"></i> Book a Call';
+                        success.classList.add('hidden');
+                        lucide.createIcons();
+                    }, 5000);
+                }, (error) => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i data-lucide="calendar" class="w-5 h-5"></i> Book a Call';
+                    lucide.createIcons();
+                    alert('Failed to send message. Please try again or email directly at asina200107@gmail.com');
+                    console.error('EmailJS error:', error);
+                });
+        }
+    </script>
+    <script src="./script.js"></script>
+</body>
+
+</html>
